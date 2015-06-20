@@ -15,5 +15,5 @@ See examples and test directories for various custom-made dataflow objects and t
 If you find a bug or have a proposal, create an issue at https://github.com/rfqu/df4j/issues/new,
 or send email to alexei.kaigorodov(at)gmail.com.
 
-# How It Works
-Next: https://github.com/rfqu/df4j/wiki/HowItWorks
+# Next:
+How It Works https://github.com/rfqu/df4j/wiki/HowItWorks
