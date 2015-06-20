@@ -1,5 +1,3 @@
-Advanced features
-=================
 Shared Places
 -------------
 
