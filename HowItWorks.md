@@ -26,63 +26,63 @@ Programmer also can declare other instance fields, like in any other class. They
 
 Hello world example
 -------------------
-<pre>
-
-    /**
-     * collects strings
-     * prints collected strings when argument is an empty string 
-     */
-     class Collector extends Actor {
-         StreamInput<String> input=new StreamInput<String>(); // actor's parameter
-         StringBuilder sb=new StringBuilder(); 
-         
-         @Override
-         protected void act() {
-             String message=input.get();
-             // empty string indicates the end of stream
-             // nulls are not allowed
-             if (message=="") {
-                 System.out.println(sb.toString());
-                 sb.setLength(0);
-             } else {
-                sb.append(message);
-                sb.append(" ");
-             }
-         }
-     }
-
-     public void test() {
-         Collector coll=new Collector();
-         coll.input.post("Hello");
-         coll.input.post("World");
-         coll.input.post("");
-     }
+```java
+**
+* collects strings
+* prints collected strings when argument is an empty string 
+*/
+class Collector extends Actor {
+    StreamInput<String> input = new StreamInput<String>(); // actor's parameter
+    StringBuilder sb = new StringBuilder(); 
     
-</pre>
+    @Override
+    protected void act() {
+        String message = input.get();
+        // empty string indicates the end of stream
+        // nulls are not allowed
+        if (message == "") {
+            System.out.println(sb.toString());
+            sb.setLength(0);
+        } else {
+           sb.append(message);
+           sb.append(" ");
+        }
+    }
+}
+
+public void test() {
+    Collector coll = new Collector();
+    coll.input.post("Hello");
+    coll.input.post("World");
+    coll.input.post("");
+}
+```
 
 In cases like this, where Actor has single or dominant StreamInput parameter, utility class Actor1 with predefined StreamInput parameter can be used:
 
-     class Collector extends Actor1<String> {
-         StringBuilder sb=new StringBuilder(); 
-         
-         @Override
-         protected void act(String message) {
-             if (message=="") {
-                 System.out.println(sb.toString());
-                 sb.setLength(0);
-             } else {
-                sb.append(message);
-                sb.append(" ");
-             }
-         }
-     }
+```java
+class Collector extends Actor1<String> {
+    StringBuilder sb = new StringBuilder();
+    
+    @Override
+    protected void act(String message) {
+        if (message == "") {
+            System.out.println(sb.toString());
+            sb.setLength(0);
+        } else {
+           sb.append(message);
+           sb.append(" ");
+        }
+    }
+}
 
-     public void test() {
-         Collector coll=new Collector();
-         coll.post("Hello");
-         coll.post("World");
-         coll.post("");
-     }
+public void test() {
+    Collector coll = new Collector();
+    coll.post("Hello");
+    coll.post("World");
+    coll.post("");
+}
+```
 
 Here argument from the main parameter is passed to the metod act directly, and messages 
 are sent to the actor itself. This simplifies both access to frontend pins and declaration of backend procedure, but adds nothing essential - just a sintactic sugar.
